@@ -5,7 +5,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(#74c7ff, #ffd1e8);
+  background: linear-gradient(#9fd1ff, #ffd1e8);
   font-family: Arial, sans-serif;
   display: flex;
   justify-content: center;
@@ -15,9 +15,9 @@ body {
 
 .container {
   width: 95%;
-  max-width: 980px;
+  max-width: 1040px;
   text-align: center;
-  background: white;
+  background: rgba(255, 255, 255, 0.96);
   padding: 24px;
   border-radius: 28px;
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
@@ -25,7 +25,7 @@ body {
 
 h1 {
   color: #e91e63;
-  font-size: 42px;
+  font-size: 40px;
 }
 
 p {
@@ -36,9 +36,9 @@ button {
   background: #e91e63;
   color: white;
   border: none;
-  padding: 14px 28px;
+  padding: 12px 24px;
   border-radius: 18px;
-  font-size: 18px;
+  font-size: 17px;
   cursor: pointer;
 }
 
@@ -53,11 +53,15 @@ button:hover {
 .hud {
   display: flex;
   justify-content: space-around;
-  gap: 12px;
+  gap: 10px;
   margin: 15px 0;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: bold;
   flex-wrap: wrap;
+}
+
+.controls {
+  margin-bottom: 12px;
 }
 
 #game {
@@ -66,22 +70,96 @@ button:hover {
   overflow: hidden;
   border: 4px solid #3d2b1f;
   border-radius: 18px;
-  background: #76caff;
+  background: #7ecbff;
 }
 
 #world {
   position: absolute;
   left: 0;
   top: 0;
-  width: 2200px;
+  width: 2400px;
   height: 430px;
-  background:
-    radial-gradient(circle at 150px 80px, white 0 25px, transparent 26px),
-    radial-gradient(circle at 500px 60px, white 0 20px, transparent 21px),
-    radial-gradient(circle at 900px 90px, white 0 28px, transparent 29px),
-    radial-gradient(circle at 1350px 70px, white 0 22px, transparent 23px),
-    linear-gradient(#76caff 0%, #76caff 70%, #64b84c 70%, #64b84c 100%);
   transition: transform 0.08s linear;
+}
+
+.level-one {
+  background:
+    radial-gradient(circle at 9% 16%, #ffffff 0 28px, transparent 29px),
+    radial-gradient(circle at 13% 16%, #ffffff 0 23px, transparent 24px),
+    radial-gradient(circle at 11% 12%, #ffffff 0 24px, transparent 25px),
+
+    radial-gradient(circle at 43% 13%, #ffffff 0 30px, transparent 31px),
+    radial-gradient(circle at 47% 13%, #ffffff 0 24px, transparent 25px),
+    radial-gradient(circle at 45% 9%, #ffffff 0 25px, transparent 26px),
+
+    linear-gradient(150deg, transparent 0 48%, #8ca977 48% 62%, transparent 62%),
+    linear-gradient(210deg, transparent 0 52%, #73925f 52% 66%, transparent 66%),
+    linear-gradient(160deg, transparent 0 58%, #577849 58% 72%, transparent 72%),
+
+    linear-gradient(#8ed8ff 0%, #7dccff 55%, #72bf55 55%, #3d913d 100%);
+}
+
+.level-two {
+  background:
+    radial-gradient(circle at 11% 14%, #ffffff 0 26px, transparent 27px),
+    radial-gradient(circle at 15% 14%, #ffffff 0 22px, transparent 23px),
+    radial-gradient(circle at 13% 10%, #ffffff 0 24px, transparent 25px),
+
+    radial-gradient(circle at 62% 12%, #ffffff 0 30px, transparent 31px),
+    radial-gradient(circle at 66% 12%, #ffffff 0 24px, transparent 25px),
+    radial-gradient(circle at 64% 8%, #ffffff 0 26px, transparent 27px),
+
+    linear-gradient(145deg, transparent 0 47%, #9c9c9c 47% 61%, transparent 61%),
+    linear-gradient(220deg, transparent 0 53%, #747474 53% 68%, transparent 68%),
+    linear-gradient(160deg, transparent 0 59%, #565656 59% 73%, transparent 73%),
+
+    linear-gradient(#75bdff 0%, #8fd1ff 55%, #8c6c4c 55%, #4e3623 100%);
+}
+
+#world::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 55px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #9d5a22 0 35px,
+      #8b4a1a 35px 70px
+    );
+  border-top: 4px solid #5a2e0c;
+}
+
+.tree {
+  position: absolute;
+  width: 60px;
+  height: 120px;
+  bottom: 40px;
+  z-index: 1;
+}
+
+.tree::before {
+  content: "";
+  position: absolute;
+  left: 25px;
+  bottom: 0;
+  width: 13px;
+  height: 58px;
+  background: #7a3f18;
+  border-radius: 8px;
+}
+
+.tree::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  bottom: 35px;
+  width: 58px;
+  height: 72px;
+  background: radial-gradient(circle, #2f8f46 0 58%, #236d35 59%);
+  border-radius: 50%;
 }
 
 #player {
@@ -199,41 +277,149 @@ button:hover {
 .platform {
   position: absolute;
   height: 28px;
-  background: #b5651d;
+  background: linear-gradient(#c07a35, #8f4f1d);
   border: 3px solid #5a2e0c;
   border-radius: 8px;
+  z-index: 4;
+}
+
+.platform.stone {
+  background: linear-gradient(#b9bec7, #6b7280);
+  border-color: #374151;
 }
 
 .heart {
   position: absolute;
   font-size: 30px;
   animation: float 1s infinite alternate;
+  z-index: 5;
+}
+
+.chest {
+  position: absolute;
+  font-size: 36px;
+  animation: float 1s infinite alternate;
+  z-index: 5;
 }
 
 .enemy {
   position: absolute;
   font-size: 34px;
+  z-index: 5;
 }
 
 #key {
   position: absolute;
-  left: 1610px;
-  top: 180px;
   font-size: 36px;
   animation: float 0.8s infinite alternate;
+  z-index: 5;
+}
+
+#castle {
+  position: absolute;
+  width: 250px;
+  height: 210px;
+  z-index: 3;
+}
+
+.main-castle {
+  position: absolute;
+  left: 55px;
+  bottom: 0;
+  width: 140px;
+  height: 150px;
+  background: linear-gradient(#c7cbd1, #8e96a3);
+  border: 5px solid #555d6b;
+  border-radius: 12px 12px 0 0;
+}
+
+.tower {
+  position: absolute;
+  bottom: 0;
+  width: 70px;
+  height: 190px;
+  background: linear-gradient(#d2d6dc, #8e96a3);
+  border: 5px solid #555d6b;
+  border-radius: 12px 12px 0 0;
+}
+
+.tower-left {
+  left: 0;
+}
+
+.tower-right {
+  right: 0;
+}
+
+.tower::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: -35px;
+  width: 74px;
+  height: 40px;
+  background: linear-gradient(135deg, #e91e63, #ff8bb3);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.main-castle::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -32px;
+  width: 140px;
+  height: 35px;
+  background:
+    linear-gradient(90deg, #555d6b 0 18px, transparent 18px 35px),
+    linear-gradient(90deg, transparent 0 35px, #555d6b 35px 53px, transparent 53px 70px),
+    linear-gradient(90deg, transparent 0 70px, #555d6b 70px 88px, transparent 88px 105px),
+    linear-gradient(90deg, transparent 0 105px, #555d6b 105px 123px, transparent 123px);
+}
+
+.castle-window {
+  position: absolute;
+  left: 53px;
+  top: 32px;
+  width: 34px;
+  height: 44px;
+  background: #ffe8a3;
+  border: 4px solid #555d6b;
+  border-radius: 50% 50% 8px 8px;
 }
 
 #door {
   position: absolute;
-  left: 2050px;
-  top: 290px;
-  font-size: 64px;
-  filter: grayscale(1);
+  left: 42px;
+  bottom: -5px;
+  width: 56px;
+  height: 78px;
+  background: linear-gradient(#7b3f19, #4b240c);
+  border: 4px solid #3d1d08;
+  border-radius: 28px 28px 0 0;
 }
 
-#door.open {
-  filter: none;
+#door::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 38px;
+  width: 7px;
+  height: 7px;
+  background: #ffd60a;
+  border-radius: 50%;
+}
+
+#castle.open #door {
+  background: linear-gradient(#ffd166, #e91e63);
   animation: glow 0.8s infinite alternate;
+}
+
+.flag {
+  position: absolute;
+  left: 112px;
+  top: -55px;
+  font-size: 42px;
+  animation: float 1s infinite alternate;
 }
 
 #floating-text {
@@ -252,6 +438,7 @@ button:hover {
   transition: opacity 0.3s;
 }
 
+#question-box,
 #message {
   position: absolute;
   inset: 35px;
@@ -259,17 +446,52 @@ button:hover {
   border: 3px solid #e91e63;
   border-radius: 24px;
   padding: 30px;
-  z-index: 40;
+  z-index: 45;
   font-size: 22px;
   overflow-y: auto;
 }
 
-#message h2 {
+#message h2,
+#question-box h2 {
   color: #e91e63;
+}
+
+.quiz-option {
+  display: block;
+  width: 80%;
+  margin: 12px auto;
+}
+
+.letter {
+  background: white;
+  border: 3px dashed #e91e63;
+  padding: 22px;
+  border-radius: 20px;
+  margin-top: 18px;
+  text-align: left;
+  line-height: 1.6;
 }
 
 #restart {
   margin-top: 16px;
+}
+
+.falling-heart {
+  position: fixed;
+  top: -50px;
+  font-size: 26px;
+  z-index: 9999;
+  pointer-events: none;
+  animation: fall 5s linear forwards;
+}
+
+.firework {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  z-index: 9999;
+  pointer-events: none;
 }
 
 @keyframes float {
@@ -285,9 +507,21 @@ button:hover {
 @keyframes glow {
   from {
     transform: scale(1);
+    box-shadow: 0 0 10px #ffd60a;
   }
 
   to {
-    transform: scale(1.08);
+    transform: scale(1.06);
+    box-shadow: 0 0 30px #e91e63;
+  }
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-50px) rotate(0deg);
+  }
+
+  to {
+    transform: translateY(120vh) rotate(720deg);
   }
 }

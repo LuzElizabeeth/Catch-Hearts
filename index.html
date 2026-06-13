@@ -10,13 +10,11 @@
   <main class="container">
     <section id="start-screen">
       <h1>Escape del Reino del Amor 💗</h1>
+      <p>Bienvenido a una aventura hecha especialmente para ti.</p>
       <p>
-        Bienvenido a una aventura hecha especialmente para ti.
+        Atrapa corazones, abre cofres, encuentra la llave, supera 2 niveles
+        y responde la pregunta final para escapar del Reino del Amor.
       </p>
-      <p>
-        En este juego, tu objetivo es atrapar corazones para escapar del Reino del Amor encontrando la llave y abriendo la puerta antes de que se acabe el tiempo. 
-      </p>
-      <p>¡Buena suerte!</p>
       <button onclick="startGame()">Comenzar aventura</button>
     </section>
 
@@ -25,10 +23,17 @@
       <p>Muévete con ← → y salta con ↑ o espacio.</p>
 
       <div class="hud">
-        <span>💗 <b id="score">0</b>/5</span>
+        <span>🏰 Nivel: <b id="level-text">1</b>/2</span>
+        <span>💗 <b id="score">0</b>/<b id="score-goal">5</b></span>
         <span>❤️ Vidas: <b id="lives">3</b></span>
-        <span>⏱️ Tiempo: <b id="time">90</b></span>
+        <span>⏱️ Tiempo: <b id="time">100</b></span>
         <span>🔑 Llave: <b id="key-status">No</b></span>
+        <span>🎁 Cofres: <b id="chest-status">0</b>/<b id="chest-goal">3</b></span>
+      </div>
+
+      <div class="controls">
+        <button onclick="togglePause()" id="pause-button">Pausar</button>
+        <button onclick="toggleMusic()" id="music-button">Música: Sí</button>
       </div>
 
       <section id="game">
@@ -46,10 +51,20 @@
           </div>
 
           <div id="key">🔑</div>
-          <div id="door">🚪</div>
+
+          <div id="castle">
+            <div class="tower tower-left"></div>
+            <div class="tower tower-right"></div>
+            <div class="main-castle">
+              <div class="castle-window"></div>
+              <div id="door"></div>
+            </div>
+            <div class="flag">💗</div>
+          </div>
         </div>
 
         <div id="floating-text"></div>
+        <div id="question-box" class="hidden"></div>
         <div id="message" class="hidden"></div>
       </section>
 
