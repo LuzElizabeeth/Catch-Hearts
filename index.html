@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minijuego para ti 💗</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="game-container">
+    <h1>Minijuego para mi amor 💗</h1>
+    <p>Atrapa 10 corazones para desbloquear tu mensaje especial.</p>
+
+    <div class="score">Corazones: <span id="score">0</span>/10</div>
+
+    <div id="game">
+      <div id="player">💌</div>
+      <div id="heart">💗</div>
+    </div>
+
+    <div id="message" class="hidden">
+      <h2>Ganaste, mi amor 💘</h2>
+      <p>
+        Gracias por existir en mi vida.  
+        Eres mi persona favorita y te amo muchísimo 💗
+      </p>
+      <button onclick="restartGame()">Jugar otra vez</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
