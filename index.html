@@ -8,34 +8,53 @@
 </head>
 <body>
   <main class="container">
-    <h1>Escape del Reino del Amor 💗</h1>
-    <p>Muévete con ← → y salta con ↑ o espacio. Junta 5 corazones y llega a la puerta.</p>
-
-    <div class="hud">
-      <span>💗 <b id="score">0</b>/5</span>
-      <span>❤️ Vidas: <b id="lives">3</b></span>
-      <span>⏱️ Tiempo: <b id="time">60</b></span>
-    </div>
-
-    <section id="game">
-      <div id="world">
-        <div id="player">
-          <div class="hair"></div>
-          <div class="head"></div>
-          <div class="body"></div>
-          <div class="arm left-arm"></div>
-          <div class="arm right-arm"></div>
-          <div class="leg left-leg"></div>
-          <div class="leg right-leg"></div>
-        </div>
-
-        <div id="door">🚪</div>
-      </div>
-
-      <div id="message" class="hidden"></div>
+    <section id="start-screen">
+      <h1>Escape del Reino del Amor 💗</h1>
+      <p>
+        Bienvenido a una aventura hecha especialmente para ti.
+      </p>
+      <p>
+        En este juego, tu objetivo es atrapar corazones para escapar del Reino del Amor encontrando la llave y abriendo la puerta antes de que se acabe el tiempo. 
+      </p>
+      <p>¡Buena suerte!</p>
+      <button onclick="startGame()">Comenzar aventura</button>
     </section>
 
-    <button id="restart" onclick="restartGame()">Reiniciar</button>
+    <section id="game-screen" class="hidden">
+      <h1>Escape del Reino del Amor 💗</h1>
+      <p>Muévete con ← → y salta con ↑ o espacio.</p>
+
+      <div class="hud">
+        <span>💗 <b id="score">0</b>/5</span>
+        <span>❤️ Vidas: <b id="lives">3</b></span>
+        <span>⏱️ Tiempo: <b id="time">90</b></span>
+        <span>🔑 Llave: <b id="key-status">No</b></span>
+      </div>
+
+      <section id="game">
+        <div id="world">
+          <div id="player">
+            <div class="hair"></div>
+            <div class="head"></div>
+            <div class="eye left-eye"></div>
+            <div class="eye right-eye"></div>
+            <div class="body"></div>
+            <div class="arm left-arm"></div>
+            <div class="arm right-arm"></div>
+            <div class="leg left-leg"></div>
+            <div class="leg right-leg"></div>
+          </div>
+
+          <div id="key">🔑</div>
+          <div id="door">🚪</div>
+        </div>
+
+        <div id="floating-text"></div>
+        <div id="message" class="hidden"></div>
+      </section>
+
+      <button id="restart" onclick="restartGame()">Reiniciar</button>
+    </section>
   </main>
 
   <script src="script.js"></script>
