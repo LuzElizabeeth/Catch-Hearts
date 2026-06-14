@@ -44,10 +44,12 @@ escape-reino-amor/
 ├── styles.css
 ├── script.js
 └── README.md
+```
 
 ## Cómo ejecutarlo 
-Descarga o copia los archivos del proyecto.
-Guarda los archivos en una misma carpeta.
-Abre el archivo index.html en tu navegador.
+1. Descarga o copia los archivos del proyecto.
+2. Guarda los archivos en una misma carpeta.
+3. Abre el archivo index.html en tu navegador.
+
 También puedes usar Visual Studio Code con la extensión Live Server.
 

@@ -83,37 +83,17 @@ button:hover {
 }
 
 .level-one {
-  background:
-    radial-gradient(circle at 9% 16%, #ffffff 0 28px, transparent 29px),
-    radial-gradient(circle at 13% 16%, #ffffff 0 23px, transparent 24px),
-    radial-gradient(circle at 11% 12%, #ffffff 0 24px, transparent 25px),
-
-    radial-gradient(circle at 43% 13%, #ffffff 0 30px, transparent 31px),
-    radial-gradient(circle at 47% 13%, #ffffff 0 24px, transparent 25px),
-    radial-gradient(circle at 45% 9%, #ffffff 0 25px, transparent 26px),
-
-    linear-gradient(150deg, transparent 0 48%, #8ca977 48% 62%, transparent 62%),
-    linear-gradient(210deg, transparent 0 52%, #73925f 52% 66%, transparent 66%),
-    linear-gradient(160deg, transparent 0 58%, #577849 58% 72%, transparent 72%),
-
-    linear-gradient(#8ed8ff 0%, #7dccff 55%, #72bf55 55%, #3d913d 100%);
+  background-image: url("fondo.jpg");
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  background-position: bottom left;
 }
 
 .level-two {
-  background:
-    radial-gradient(circle at 11% 14%, #ffffff 0 26px, transparent 27px),
-    radial-gradient(circle at 15% 14%, #ffffff 0 22px, transparent 23px),
-    radial-gradient(circle at 13% 10%, #ffffff 0 24px, transparent 25px),
-
-    radial-gradient(circle at 62% 12%, #ffffff 0 30px, transparent 31px),
-    radial-gradient(circle at 66% 12%, #ffffff 0 24px, transparent 25px),
-    radial-gradient(circle at 64% 8%, #ffffff 0 26px, transparent 27px),
-
-    linear-gradient(145deg, transparent 0 47%, #9c9c9c 47% 61%, transparent 61%),
-    linear-gradient(220deg, transparent 0 53%, #747474 53% 68%, transparent 68%),
-    linear-gradient(160deg, transparent 0 59%, #565656 59% 73%, transparent 73%),
-
-    linear-gradient(#75bdff 0%, #8fd1ff 55%, #8c6c4c 55%, #4e3623 100%);
+  background-image: url("fondo2.jpg");
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  background-position: bottom left;
 }
 
 #world::after {
@@ -122,14 +102,15 @@ button:hover {
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 55px;
+  height: 60px;
   background:
+    linear-gradient(#75b82a 0 18px, transparent 18px),
     repeating-linear-gradient(
       90deg,
-      #9d5a22 0 35px,
-      #8b4a1a 35px 70px
+      #6b3514 0 40px,
+      #4a240e 40px 80px
     );
-  border-top: 4px solid #5a2e0c;
+  border-top: 4px solid #3f7f16;
 }
 
 .tree {

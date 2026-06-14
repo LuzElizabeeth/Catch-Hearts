@@ -33,6 +33,11 @@ let timerStarted = false;
 let finalQuestionShown = false;
 let musicInterval = null;
 let audioContext = null;
+
+const backgroundMusic = document.getElementById("background-music");
+const heartSound = document.getElementById("heart-sound");
+const jumpSound = document.getElementById("jump-sound");
+const winSound = document.getElementById("win-sound");
 let rainInterval = null;
 let fireworksInterval = null;
 
@@ -119,7 +124,7 @@ const levelData = {
       { x: 2200, y: 270, text: "Ya casi llegas, mi amor 🏰" }
     ],
     chests: [
-      { x: 600, y: 350, text: "Cofre 1: Me haces sentir en casa 💌" },
+      { x: 600, y: 350, text: "Cofre 1: Me haces sentir segura 💌" },
       { x: 1130, y: 225, text: "Cofre 2: Me encantas más de lo que imaginas 💗" },
       { x: 1700, y: 350, text: "Cofre 3: Gracias por ser tú ✨" },
       { x: 2250, y: 270, text: "Cofre 4: Esta aventura la hice con todo mi amor 💘" }
@@ -277,6 +282,10 @@ function updatePlayer() {
     playerData.velocityY = -playerData.jumpPower;
     playerData.onGround = false;
     playEffect(600, 0.06);
+    if (jumpSound) {
+  jumpSound.currentTime = 0;
+  jumpSound.play();
+}
   }
 
   playerData.velocityY += 0.7;
@@ -343,6 +352,10 @@ function checkHearts() {
       scoreText.textContent = score;
       showFloatingText(heart.text);
       playEffect(900, 0.08);
+      if (heartSound) {
+  heartSound.currentTime = 0;
+  heartSound.play();
+}
     }
   });
 }
@@ -489,6 +502,10 @@ function winGame() {
   startHeartRain();
   launchFireworks();
   playEffect(1200, 0.2);
+  if (winSound) {
+  winSound.currentTime = 0;
+  winSound.play();
+}
 
   endGame(`
     <h2>¡Escapaste del Reino del Amor! 💘</h2>
@@ -569,7 +586,9 @@ function toggleMusic() {
   if (musicOn) {
     startMusic();
   } else {
-    stopMusic();
+    if (backgroundMusic) {
+      backgroundMusic.pause();
+    }
   }
 }
 
@@ -602,32 +621,21 @@ function playEffect(frequency, duration) {
 }
 
 function startMusic() {
-  if (!musicOn || musicInterval) return;
+  if (!musicOn) return;
 
-  const melody = [
-    392, 440, 523, 587,
-    659, 587, 523, 440,
-
-    392, 440, 523, 659,
-    784, 659, 587, 523,
-
-    440, 523, 587, 659,
-    587, 523, 440, 392
-  ];
-
-  let index = 0;
-
-  musicInterval = setInterval(function () {
-    if (!gameOver && !paused && !gameScreen.classList.contains("hidden")) {
-      playEffect(melody[index], 0.22);
-      index = (index + 1) % melody.length;
-    }
-  }, 520);
+  if (backgroundMusic) {
+    backgroundMusic.volume = 0.35;
+    backgroundMusic.play().catch(function () {
+      console.log("El navegador bloqueó la música hasta que haya interacción.");
+    });
+  }
 }
 
 function stopMusic() {
-  clearInterval(musicInterval);
-  musicInterval = null;
+  if (backgroundMusic) {
+    backgroundMusic.pause();
+    backgroundMusic.currentTime = 0;
+  }
 }
 
 function startHeartRain() {
