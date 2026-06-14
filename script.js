@@ -605,20 +605,24 @@ function startMusic() {
   if (!musicOn || musicInterval) return;
 
   const melody = [
+    392, 440, 523, 587,
+    659, 587, 523, 440,
+
     392, 440, 523, 659,
-    587, 523, 440,
-    392, 440, 523,
-    698, 659, 523
+    784, 659, 587, 523,
+
+    440, 523, 587, 659,
+    587, 523, 440, 392
   ];
 
   let index = 0;
 
   musicInterval = setInterval(function () {
     if (!gameOver && !paused && !gameScreen.classList.contains("hidden")) {
-      playEffect(melody[index], 0.18);
+      playEffect(melody[index], 0.22);
       index = (index + 1) % melody.length;
     }
-  }, 620);
+  }, 520);
 }
 
 function stopMusic() {
