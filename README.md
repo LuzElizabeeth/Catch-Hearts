@@ -39,7 +39,16 @@ Superar todos los niveles, recolectar cada corazón, descubrir todos los mensaje
 ## Archivos del proyecto
 
 ```txt
-escape-reino-amor/ │ ├── index.html ├── styles.css ├── script.js ├── fondo.png │ ├── assets/ │ ├── musica.mp3 │ ├── jump.mp3 │ ├── heart.mp3 │ └── win.mp3 │ └── README.md
+CATCH HEARTS/ 
+├── assets/ 
+│   ├── fondo.png 
+│   ├── fondo2.png 
+│   └── musica.mp3 
+│
+├── index.html
+├── README.md
+├── script.js 
+└── styles.css 
 ```
 
 ## Cómo ejecutarlo 

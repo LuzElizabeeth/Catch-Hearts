@@ -83,14 +83,14 @@ button:hover {
 }
 
 .level-one {
-  background-image: url("fondo.jpg");
+  background-image: url("assets/fondo.jpg");
   background-size: auto 100%;
   background-repeat: repeat-x;
   background-position: bottom left;
 }
 
 .level-two {
-  background-image: url("fondo2.jpg");
+  background-image: url("assets/fondo2.jpg");
   background-size: auto 100%;
   background-repeat: repeat-x;
   background-position: bottom left;
