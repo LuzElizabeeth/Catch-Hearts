@@ -1,11 +1,11 @@
 # Escape del Reino del Amor 💗
 
-Minijuego romántico tipo plataforma inspirado en juegos clásicos, creado como un detalle especial para mi novio.
+Un minijuego romántico inspirado en los clásicos juegos de plataformas, desarrollado como un detalle especial para una persona muy importante.
+El jugador deberá superar obstáculos, recolectar corazones, descubrir mensajes ocultos, encontrar llaves mágicas y llegar al castillo final para escapar del Reino del Amor.
 
-## Descripción
+## Objetivo del juego
 
-En este juego, el jugador debe superar dos niveles, recolectar corazones, abrir cofres sorpresa, encontrar una llave y llegar al castillo final.  
-Al completar la aventura, aparece una pregunta final y una carta romántica desbloqueable.
+Superar todos los niveles, recolectar cada corazón, descubrir todos los mensajes ocultos, encontrar las llaves mágicas y llegar al castillo final para desbloquear la carta especial.
 
 ## Funcionalidades
 
@@ -30,20 +30,16 @@ Al completar la aventura, aparece una pregunta final y una carta romántica desb
 
 | Tecla | Acción |
 |---|---|
-| Flecha izquierda | Mover a la izquierda |
-| Flecha derecha | Mover a la derecha |
-| Flecha arriba | Saltar |
+| ← | Mover a la izquierda |
+| → | Mover a la derecha |
+| ↑ | Saltar |
 | Espacio | Saltar |
 | P | Pausar / continuar |
 
 ## Archivos del proyecto
 
 ```txt
-escape-reino-amor/
-├── index.html
-├── styles.css
-├── script.js
-└── README.md
+escape-reino-amor/ │ ├── index.html ├── styles.css ├── script.js ├── fondo.png │ ├── assets/ │ ├── musica.mp3 │ ├── jump.mp3 │ ├── heart.mp3 │ └── win.mp3 │ └── README.md
 ```
 
 ## Cómo ejecutarlo 
